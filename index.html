@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Benkert Household — Investor Proposal</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f7f6f2;--surface:#fff;--surface2:#f0efe9;
+  --border:rgba(0,0,0,0.09);--border-mid:rgba(0,0,0,0.15);
+  --text:#1a1a18;--text-muted:#6b6b66;--text-faint:#a0a09a;
+  --green:#2d7a4f;--green-bg:#e8f5ee;
+  --amber:#8a5c00;--amber-bg:#fdf3dc;
+  --red:#b83232;--red-bg:#fceaea;
+  --blue:#1a5fa8;--blue-bg:#e8f1fb;
+  --navy:#0f2744;
+  --radius:10px;--radius-sm:6px;
+  --mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif;
+}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);margin:0;padding:0}
+@media print{
+  body{background:#fff}
+  .no-print{display:none!important}
+  .page-break{page-break-before:always}
+  .cover{background:var(--navy)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .win-investor{background:#e8f5ee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .win-family{background:#e8f1fb!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.print-bar{background:#fff;border-bottom:0.5px solid var(--border);padding:.75rem 3.5rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.print-bar-title{font-size:13px;font-weight:500;color:var(--text-muted)}
+.print-btn{height:34px;border:0.5px solid var(--border-mid);border-radius:var(--radius-sm);background:var(--navy);color:#fff;font-family:var(--sans);font-size:13px;padding:0 18px;cursor:pointer;font-weight:500}
+
+/* Cover */
+.cover{background:var(--navy);color:#fff;padding:4rem 3.5rem 3rem;position:relative;overflow:hidden}
+.cover-eyebrow{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.15em;color:rgba(255,255,255,.35);margin-bottom:1.5rem}
+.cover-title{font-size:36px;font-weight:600;letter-spacing:-.5px;line-height:1.2;margin-bottom:.75rem;max-width:580px}
+.cover-sub{font-size:15px;color:rgba(255,255,255,.5);margin-bottom:2.5rem;max-width:560px;line-height:1.65}
+.cover-meta{display:flex;gap:3rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.cover-meta-label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.3);margin-bottom:.3rem}
+.cover-meta-val{font-size:14px;font-weight:500;color:rgba(255,255,255,.75)}
+.cover-tranches{display:grid;grid-template-columns:1fr 1fr auto;gap:16px;align-items:center;border-top:1px solid rgba(255,255,255,.1);padding-top:2rem}
+.cover-tranche{padding:1rem 1.25rem;border-radius:var(--radius);background:rgba(255,255,255,.06);border:0.5px solid rgba(255,255,255,.1)}
+.tranche-label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.4);margin-bottom:.4rem}
+.tranche-name{font-size:13px;font-weight:500;color:rgba(255,255,255,.7);margin-bottom:.5rem}
+.tranche-amt{font-size:28px;font-weight:600;letter-spacing:-.5px}
+.tranche-sub{font-size:11px;color:rgba(255,255,255,.35);margin-top:.2rem}
+.cover-total{text-align:right}
+.total-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.3);margin-bottom:.4rem}
+.total-amt{font-size:44px;font-weight:600;color:#6ee7a8;letter-spacing:-1px}
+.total-sub{font-size:11px;color:rgba(255,255,255,.35);margin-top:.25rem}
+
+/* Body */
+.body{max-width:1060px;margin:0 auto;padding:2.5rem 3.5rem 5rem}
+.section{margin-bottom:2.5rem}
+.section-hdr{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:0.5px solid var(--border-mid)}
+.section-title{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--text-muted)}
+.section-note{font-size:12px;color:var(--text-faint)}
+.card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);padding:1.25rem 1.4rem}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* Win-win */
+.win-win{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:2rem}
+.win-investor{background:var(--green-bg);border:0.5px solid #b0d9bf;border-radius:var(--radius);padding:1.4rem}
+.win-family{background:var(--blue-bg);border:0.5px solid #b0c8e8;border-radius:var(--radius);padding:1.4rem}
+.win-hdr{display:flex;align-items:center;gap:10px;margin-bottom:1rem}
+.win-icon{font-size:22px}
+.win-title{font-size:14px;font-weight:600}
+.win-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.win-list li{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5}
+.win-list li::before{content:'✓';font-size:11px;font-weight:700;flex-shrink:0;margin-top:2px}
+.win-investor .win-list li{color:var(--green)}.win-investor .win-list li span{color:var(--text-muted)}
+.win-family .win-list li{color:var(--blue)}.win-family .win-list li span{color:var(--text-muted)}
+
+/* Tranche cards */
+.tranche-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.tranche-card{border-radius:var(--radius);overflow:hidden;border:0.5px solid var(--border)}
+.tranche-card-hdr{padding:.9rem 1.1rem;font-size:13px;font-weight:600}
+.t1-hdr{background:#1a5fa8;color:#fff}
+.t2-hdr{background:#2d7a4f;color:#fff}
+.tranche-card-hdr span{font-size:11px;font-weight:400;opacity:.75;margin-left:6px}
+.tranche-body{padding:1rem 1.1rem;background:var(--surface)}
+.tranche-stat-row{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;border-bottom:0.5px solid var(--border);font-size:13px}
+.tranche-stat-row:last-child{border-bottom:none}
+.tranche-stat-label{color:var(--text-muted)}
+.tranche-stat-val{font-weight:500}
+
+/* Terms grid */
+.terms-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;border:0.5px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.term-label{background:var(--surface2);padding:10px 16px;font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;border-bottom:0.5px solid var(--border)}
+.term-val{background:var(--surface);padding:10px 16px;font-size:14px;font-weight:500;border-bottom:0.5px solid var(--border)}
+.term-val.green{color:var(--green)}.term-val.blue{color:var(--blue)}
+
+/* Target rows */
+.target-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;padding:9px 12px;align-items:center;border-bottom:0.5px solid var(--border);font-size:13px}
+.target-row:last-child{border-bottom:none}
+.target-row.hdr{background:var(--surface2);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text-faint)}
+.target-row.hdr div:not(:first-child){text-align:right}
+.target-row div:not(:first-child){text-align:right}
+.target-row.subtotal{background:var(--surface2);font-weight:600;border-top:0.5px solid var(--border-mid)}
+.target-row.audi{background:var(--green-bg)}
+.tag{display:inline-block;font-size:10px;font-weight:600;padding:1px 7px;border-radius:8px}
+.tag-cc{background:#EEEDFE;color:#534AB7}
+.tag-loan{background:var(--blue-bg);color:var(--blue)}
+.tag-audi{background:var(--green-bg);color:var(--green)}
+
+/* Impact */
+.impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:1rem}
+.impact-card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);padding:.9rem 1rem}
+.impact-label{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--text-faint);margin-bottom:.5rem}
+.impact-before{font-size:14px;font-weight:500;color:var(--red);text-decoration:line-through;margin-bottom:2px}
+.impact-after{font-size:20px;font-weight:600;color:var(--green)}
+.impact-save{font-size:11px;color:var(--text-faint);margin-top:3px}
+
+/* Return comparison */
+.return-row{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:6px;margin-bottom:6px;font-size:13px}
+.return-this{background:var(--green-bg);border-left:3px solid var(--green)}
+.return-other{background:var(--surface2)}
+
+/* Milestones */
+.milestone-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.milestone{text-align:center;position:relative}
+.milestone::after{content:'';position:absolute;top:18px;left:60%;width:40%;height:2px;background:var(--border-mid)}
+.milestone:last-child::after{display:none}
+.m-dot{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;margin:0 auto .5rem;position:relative;z-index:1}
+.m-month{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text-faint);margin-bottom:3px}
+.m-goal{font-size:11px;font-weight:500;line-height:1.4;margin-bottom:2px}
+.m-detail{font-size:10px;color:var(--text-faint);line-height:1.4}
+
+/* Security */
+.security-item{display:flex;gap:12px;padding:.9rem 0;border-bottom:0.5px solid var(--border);align-items:flex-start}
+.security-item:last-child{border-bottom:none}
+.s-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.s-title{font-size:13px;font-weight:600;margin-bottom:3px}
+.s-desc{font-size:12px;color:var(--text-muted);line-height:1.6}
+
+/* Amort */
+.amort-table{width:100%;border-collapse:collapse;font-size:12px}
+.amort-table th{background:var(--surface2);padding:7px 12px;text-align:right;font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--text-faint);font-weight:600;border-bottom:0.5px solid var(--border)}
+.amort-table th:first-child{text-align:left}
+.amort-table td{padding:7px 12px;text-align:right;border-bottom:0.5px solid var(--border);color:var(--text-muted)}
+.amort-table td:first-child{text-align:left;font-weight:500;color:var(--text)}
+.amort-table .divider-row td{background:var(--surface2);text-align:center;font-size:11px;color:var(--text-faint);font-style:italic}
+.amort-table .total-row td{background:var(--green-bg);font-weight:600;color:var(--green)}
+
+/* Sig */
+.sig-block{border:0.5px solid var(--border);border-radius:var(--radius);padding:1.5rem;background:var(--surface)}
+.sig-intro{font-size:13px;color:var(--text-muted);line-height:1.75;margin-bottom:1.75rem;max-width:800px}
+.sig-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2rem}
+.sig-line{border-bottom:1px solid var(--text);height:40px;margin-bottom:.3rem}
+.sig-name{font-size:12px;font-weight:500;color:var(--text-muted)}
+.sig-sub{font-size:11px;color:var(--text-faint)}
+
+.notice{background:var(--amber-bg);border:0.5px solid #e8c87a;border-radius:var(--radius-sm);padding:.9rem 1.1rem;font-size:12px;color:var(--amber);line-height:1.6;margin-bottom:1.5rem}
+
+@media(max-width:680px){
+  .cover{padding:2rem 1.5rem}
+  .cover-tranches{grid-template-columns:1fr;text-align:left}
+  .cover-total{text-align:left}
+  .body{padding:1.5rem}
+  .win-win,.grid-2,.tranche-cards{grid-template-columns:1fr}
+  .impact-grid{grid-template-columns:repeat(2,1fr)}
+  .milestone-grid{grid-template-columns:1fr}
+  .milestone::after{display:none}
+  .sig-grid{grid-template-columns:1fr}
+  .terms-grid{grid-template-columns:1fr}
+  .target-row{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="print-bar no-print">
+  <span class="print-bar-title">Benkert Household — Investor Proposal</span>
+  <button class="print-btn" onclick="window.print()">⬇ Print / Save PDF</button>
+</div>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-eyebrow">Private &amp; Confidential · Household Financial Proposal · June 2026</div>
+  <div class="cover-title">A Two-Part Investment in Financial Stability</div>
+  <div class="cover-sub">A structured two-tranche proposal that eliminates fragmented high-rate debt and reduces the household's largest monthly expense — delivering a 7% return to the investor while permanently improving the Benkert household's cash flow.</div>
+  <div class="cover-meta">
+    <div>
+      <div class="cover-meta-label">Prepared by</div>
+      <div class="cover-meta-val">Brooke &amp; [Husband] Benkert</div>
+    </div>
+    <div>
+      <div class="cover-meta-label">Date</div>
+      <div class="cover-meta-val" id="cover-date"></div>
+    </div>
+    <div>
+      <div class="cover-meta-label">Total investor return</div>
+      <div class="cover-meta-val">$2,379 interest over term</div>
+    </div>
+    <div>
+      <div class="cover-meta-label">Monthly freed (net)</div>
+      <div class="cover-meta-val">$85/mo now · $885/mo by month 26</div>
+    </div>
+  </div>
+  <div class="cover-tranches">
+    <div class="cover-tranche">
+      <div class="tranche-label">Tranche 1</div>
+      <div class="tranche-name">Debt Consolidation</div>
+      <div class="tranche-amt" style="color:#93c5fd">$18,000</div>
+      <div class="tranche-sub">$800/mo · 25 months · 7% APR</div>
+    </div>
+    <div class="cover-tranche">
+      <div class="tranche-label">Tranche 2</div>
+      <div class="tranche-name">Audi Principal Buydown</div>
+      <div class="tranche-amt" style="color:#6ee7a8">$15,000</div>
+      <div class="tranche-sub">$728/mo · 22 months · 7% APR</div>
+    </div>
+    <div class="cover-total">
+      <div class="total-label">Total Investment</div>
+      <div class="total-amt">$33,000</div>
+      <div class="total-sub">$1,528/mo combined repayment</div>
+    </div>
+  </div>
+</div>
+
+<div class="body">
+
+  <!-- OPPORTUNITY -->
+  <div class="section">
+    <div class="section-hdr"><span class="section-title">The Opportunity</span></div>
+    <div class="card">
+      <p style="font-size:14px;line-height:1.8;color:var(--text-muted);max-width:860px">
+        The Benkert household earns <strong style="color:var(--text)">$12,278/month</strong> across two stable income sources with
+        <strong style="color:var(--text)">$3,530/month</strong> in free cash flow. The financial challenge is entirely structural:
+        seven small high-rate accounts generate <strong style="color:var(--text)">$876/month</strong> in fragmented payments,
+        and the household's largest single expense — a 2021 Audi SQ8 — carries an <strong style="color:var(--red)">11.67% APR</strong>
+        on a $57,066 balance, costing <strong style="color:var(--red)">$555 in pure interest every month</strong>.
+        A two-tranche investment of $33,000 addresses both problems simultaneously: Tranche 1 eliminates
+        seven accounts and their overhead; Tranche 2 buys down the Audi principal enough that
+        CommunityWide FCU (an existing lender relationship) can refinance the remainder at approximately 5%,
+        cutting that payment from $1,531 to $794. Combined, the two tranches free <strong style="color:var(--green)">$1,613/month</strong>
+        in cash flow — more than enough to fund the <strong style="color:var(--text)">$1,528/month</strong> investor repayment
+        while netting the household an immediate $85/month gain, growing to $885/month once Tranche 1 is retired.
+      </p>
+    </div>
+  </div>
+
+  <!-- WIN-WIN -->
+  <div class="section">
+    <div class="section-hdr"><span class="section-title">Mutual Benefit</span></div>
+    <div class="win-win">
+      <div class="win-investor">
+        <div class="win-hdr">
+          <div class="win-icon">🏦</div>
+          <div><div class="win-title" style="color:var(--green)">What the investor receives</div><div style="font-size:12px;color:var(--text-muted)">Return, transparency &amp; security</div></div>
+        </div>
+        <ul class="win-list">
+          <li><span><strong>7.0% APR on $33,000</strong> — above HYSA (~4.5%) and 2-year CD rates, fixed and predictable</span></li>
+          <li><span><strong>$2,379 total interest</strong> — $1,353 on Tranche 1 + $1,027 on Tranche 2</span></li>
+          <li><span><strong>$1,528/month structured repayment</strong> sourced directly from freed cash flow — not discretionary income</span></li>
+          <li><span><strong>Quarterly financial reports</strong> with income, bills, debt balances, and ratio trends</span></li>
+          <li><span><strong>No new debt commitment</strong> — signed by both partners, binding for the full 25-month term</span></li>
+          <li><span><strong>Repayment is self-funding</strong> — the $1,613/mo freed exceeds the $1,528/mo owed from day one</span></li>
+        </ul>
+      </div>
+      <div class="win-family">
+        <div class="win-hdr">
+          <div class="win-icon">🏠</div>
+          <div><div class="win-title" style="color:var(--blue)">What the Benkert household receives</div><div style="font-size:12px;color:var(--text-muted)">Relief, simplicity &amp; a clear finish line</div></div>
+        </div>
+        <ul class="win-list">
+          <li><span><strong>7 accounts eliminated</strong> — 12 lenders becomes 5, with a single investor repayment replacing the chaos</span></li>
+          <li><span><strong>Audi payment drops $737/mo</strong> — from $1,531 to $794 after principal buydown and CommunityWide refinance at 5%</span></li>
+          <li><span><strong>$7,789 in Audi interest saved</strong> over the remaining loan life vs. staying at 11.67%</span></li>
+          <li><span><strong>Bills-to-income drops from 71.2% → ~58.8%</strong> once both tranches are deployed</span></li>
+          <li><span><strong>Net positive from day one</strong> — $1,613 freed vs. $1,528 repaid = $85/mo immediate net gain</span></li>
+          <li><span><strong>$885/month free</strong> once Tranche 1 closes at month 25 — accelerates remaining debt payoff</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRANCHE DETAILS -->
+  <div class="section">
+    <div class="section-hdr"><span class="section-title">Tranche Structure</span></div>
+    <div class="tranche-cards">
+      <div class="tranche-card">
+        <div class="tranche-card-hdr t1-hdr">Tranche 1 — Debt Consolidation <span>$18,000 · 7% · 25 months</span></div>
+        <div class="tranche-body">
+          <div class="tranche-stat-row"><span class="tranche-stat-label">Principal</span><span class="tranche-stat-val">$18,000.00</span></div>
+          <div class="tranche-stat-row"><span class="tranche-stat-label">Interest rate</span><span class="tranche-stat-val">7.0% APR</span></div>
+          <div class="tranche-stat-row"><span class="tranche-stat-label">Monthly payment</span><span class="tranche-stat-val">$800.00</span></div>
+          <div class="tranche-stat-row"><span class="tranche-stat-label">Term</span><span class="tranche-stat-val">25 months</span></div>
+          <div class="tranche-stat-row"><span class="tranche-stat-label">Total repaid</span><span class="tranche-stat-val" style="color:var(--blue)">$19,352.57</span></div>
+          <div class="tranche-stat-row"><span class="tranche-stat-label">Interest to investor</span><span class="tranche-stat-val" style="color:var(--green)">$1,352.57</span></div>
+          <div class="tranche-stat-row"><span class="tranche-stat-label">Funded from</span><span class="tranche-stat-val">$876/mo freed by eliminating 7 accounts</span></div>
+        </div>
+      </div>
+      <div class="tranche-card">
+        <div class="tranche-card-hdr t2-hdr">Tranche 2 — Audi Principal Buydown <span>$15,000 · 7% · 22 months</span></div>
+        <div class="tranche-body">
+          <div class="tranche-stat-row"><span class="tranche-stat-label">Principal</span><span class="tranche-stat-val">$15,000.00</span></div>
+          <div class="tranche-stat-row"><span class="tranche-stat-label">Interest rate</span><span class="tranche-stat-val">7.0% APR</span></div>
+          <div class="tranche-stat-row"><span class="tranche-stat-label">Monthly payment</span><span class="tranche-stat-val">$728.49</span></div>
+          <div class="tranche-stat-row"><span class="tranche-stat-label">Term</span><span class="tranche-stat-val">22 months</span></div>
+          <div class="tranche-stat-row"><span class="tranche-stat-label">Total repaid</span><span class="tranche-stat-val" style="color:var(--blue)">$16,026.73</span></div>
+          <div class="tranche-stat-row"><span class="tranche-stat-label">Interest to investor</span><span class="tranche-stat-val" style="color:var(--green)">$1,026.73</span></div>
+          <div class="tranche-stat-row"><span class="tranche-stat-label">Funded from</span><span class="tranche-stat-val">$737/mo saved by Audi refinance at 5%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Audi mechanics -->
+    <div class="card">
+      <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text-muted);margin-bottom:1rem">How the Audi Buydown Works</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1rem">
+        <div style="background:var(--surface2);border-radius:var(--radius-sm);padding:.75rem .9rem">
+          <div style="font-size:10px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">Current balance</div>
+          <div style="font-size:17px;font-weight:500;color:var(--red)">$57,066</div>
+          <div style="font-size:11px;color:var(--text-faint)">at 11.67% APR</div>
+        </div>
+        <div style="background:var(--surface2);border-radius:var(--radius-sm);padding:.75rem .9rem">
+          <div style="font-size:10px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">After $15K buydown</div>
+          <div style="font-size:17px;font-weight:500;color:var(--amber)">$42,066</div>
+          <div style="font-size:11px;color:var(--text-faint)">new balance to refinance</div>
+        </div>
+        <div style="background:var(--surface2);border-radius:var(--radius-sm);padding:.75rem .9rem">
+          <div style="font-size:10px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">Refinanced at CWide</div>
+          <div style="font-size:17px;font-weight:500;color:var(--green)">$793/mo</div>
+          <div style="font-size:11px;color:var(--text-faint)">est. 5% / 60 months</div>
+        </div>
+        <div style="background:var(--green-bg);border-radius:var(--radius-sm);padding:.75rem .9rem;border:0.5px solid #b0d9bf">
+          <div style="font-size:10px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">Monthly savings</div>
+          <div style="font-size:17px;font-weight:500;color:var(--green)">$737/mo</div>
+          <div style="font-size:11px;color:var(--text-faint)">vs. current $1,531/mo</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);line-height:1.6;border-top:0.5px solid var(--border);padding-top:.75rem">
+        <strong style="color:var(--text)">Step 1:</strong> Investor provides $15,000 which is applied directly to the Audi Financial principal, reducing balance from $57,066 to $42,066.
+        <strong style="color:var(--text)">Step 2:</strong> CommunityWide Federal Credit Union — who already holds the Mercedes loan (account #7220477) — refinances the $42,066 at approximately 5% APR for 60 months = $793.84/month.
+        <strong style="color:var(--text)">Step 3:</strong> The $737/month savings funds the $728.49/month investor repayment on Tranche 2, with $8.51 net gain to the household.
+        <strong style="color:var(--text)">Step 4:</strong> Over the remaining life of the Audi loan, $7,789 in interest is saved vs. staying at 11.67%.
+      </div>
+    </div>
+  </div>
+
+  <!-- CONSOLIDATED ACCOUNTS (Tranche 1) -->
+  <div class="section">
+    <div class="section-hdr">
+      <span class="section-title">Tranche 1 — Accounts Being Eliminated</span>
+      <span class="section-note">7 accounts · $876/mo freed</span>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="target-row hdr">
+        <div>Account</div><div>Type</div><div>Est. Balance</div><div>Monthly Pmt</div>
+      </div>
+      <div class="target-row">
+        <div><div style="font-weight:500">CreditOne ••••7158</div><div style="font-size:11px;color:var(--text-faint)">27.99% APR</div></div>
+        <div><span class="tag tag-cc">Credit Card</span></div><div>$523.00</div><div>$30.00</div>
+      </div>
+      <div class="target-row">
+        <div><div style="font-weight:500">CreditOne ••••7410</div><div style="font-size:11px;color:var(--text-faint)">CreditOne Bank</div></div>
+        <div><span class="tag tag-cc">Credit Card</span></div><div>$1,136.53</div><div>$30.00</div>
+      </div>
+      <div class="target-row">
+        <div><div style="font-weight:500">CreditOne ••••0647</div><div style="font-size:11px;color:var(--text-faint)">CreditOne Bank</div></div>
+        <div><span class="tag tag-cc">Credit Card</span></div><div>$516.62</div><div>$36.00</div>
+      </div>
+      <div class="target-row">
+        <div><div style="font-weight:500">Target Circle Card</div><div style="font-size:11px;color:var(--text-faint)">Target</div></div>
+        <div><span class="tag tag-cc">Credit Card</span></div><div>~$600.00</div><div>$30.00</div>
+      </div>
+      <div class="target-row">
+        <div><div style="font-weight:500">KTM Dirtbike</div><div style="font-size:11px;color:var(--text-faint)">Heights Financial</div></div>
+        <div><span class="tag tag-loan">Auto Loan</span></div><div>~$6,500.00</div><div>$330.00</div>
+      </div>
+      <div class="target-row">
+        <div><div style="font-weight:500">Kawasaki Dirtbike</div><div style="font-size:11px;color:var(--text-faint)">Octane</div></div>
+        <div><span class="tag tag-loan">Auto Loan</span></div><div>~$4,200.00</div><div>$170.00</div>
+      </div>
+      <div class="target-row">
+        <div><div style="font-weight:500">Kawasaki Motorcycle</div><div style="font-size:11px;color:var(--text-faint)">Octane</div></div>
+        <div><span class="tag tag-loan">Auto Loan</span></div><div>~$5,800.00</div><div>$250.00</div>
+      </div>
+      <div class="target-row subtotal">
+        <div>Total eliminated</div><div></div>
+        <div style="color:var(--green)">~$19,276</div>
+        <div style="color:var(--green)">$876/mo</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMPACT SUMMARY -->
+  <div class="section page-break">
+    <div class="section-hdr"><span class="section-title">Combined Impact</span></div>
+    <div class="impact-grid">
+      <div class="impact-card">
+        <div class="impact-label">Total monthly debt payments</div>
+        <div class="impact-before">$4,702/mo</div>
+        <div class="impact-after">$3,089/mo</div>
+        <div class="impact-save">−$1,613/mo freed</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-label">Bills % of income</div>
+        <div class="impact-before">71.2%</div>
+        <div class="impact-after">~58.1%</div>
+        <div class="impact-save">−13 points · under 60% target</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-label">Audi monthly payment</div>
+        <div class="impact-before">$1,531/mo</div>
+        <div class="impact-after">$794/mo</div>
+        <div class="impact-save">−$737/mo · $7,789 int. saved</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-label">Active lenders</div>
+        <div class="impact-before">12 lenders</div>
+        <div class="impact-after">5 lenders</div>
+        <div class="impact-save">7 accounts closed</div>
+      </div>
+    </div>
+    <div class="card">
+      <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text-muted);margin-bottom:1rem">Net Cash Flow Over Time</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--green-bg);border-radius:6px;border-left:3px solid var(--green)">
+          <div><div style="font-size:13px;font-weight:500">Months 1–22 (both tranches active)</div><div style="font-size:12px;color:var(--text-muted)">$1,613 freed − $1,528 repaid = <strong>$85/mo net gain</strong></div></div>
+          <div style="font-size:18px;font-weight:600;color:var(--green)">+$85/mo</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--blue-bg);border-radius:6px;border-left:3px solid var(--blue)">
+          <div><div style="font-size:13px;font-weight:500">Months 23–25 (Tranche 2 complete, Tranche 1 still active)</div><div style="font-size:12px;color:var(--text-muted)">$1,613 freed − $800 repaid = <strong>$813/mo net gain</strong></div></div>
+          <div style="font-size:18px;font-weight:600;color:var(--blue)">+$813/mo</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--green-bg);border-radius:6px;border-left:3px solid var(--green)">
+          <div><div style="font-size:13px;font-weight:500">Month 26 onward (both tranches fully repaid)</div><div style="font-size:12px;color:var(--text-muted)">All $1,613/mo freed → debt payoff acceleration or savings</div></div>
+          <div style="font-size:18px;font-weight:600;color:var(--green)">+$1,613/mo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TERM SHEET -->
+  <div class="section">
+    <div class="section-hdr"><span class="section-title">Combined Term Sheet</span></div>
+    <div class="grid-2">
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="terms-grid">
+          <div class="term-label">Total principal</div><div class="term-val green">$33,000.00</div>
+          <div class="term-label">Tranche 1</div><div class="term-val">$18,000 · $800/mo · 25 months</div>
+          <div class="term-label">Tranche 2</div><div class="term-val">$15,000 · $728.49/mo · 22 months</div>
+          <div class="term-label">Combined monthly payment</div><div class="term-val">$1,528.49</div>
+          <div class="term-label">Interest rate (both tranches)</div><div class="term-val">7.0% APR</div>
+          <div class="term-label">Tranche 1 completes</div><div class="term-val" id="t1-complete"></div>
+          <div class="term-label">Tranche 2 completes</div><div class="term-val" id="t2-complete"></div>
+          <div class="term-label">Total repaid</div><div class="term-val blue">$35,379.30</div>
+          <div class="term-label">Total interest to investor</div><div class="term-val green">$2,379.30</div>
+          <div class="term-label">Early repayment</div><div class="term-val">Permitted · no penalty</div>
+          <div class="term-label">Late payment grace</div><div class="term-val">7 days · advance notice required</div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text-muted);margin-bottom:1rem">Investor Return vs. Alternatives</div>
+        <div class="return-row return-this">
+          <span style="font-size:13px;font-weight:500">This proposal (7.0% APR)</span>
+          <span style="font-size:16px;font-weight:600;color:var(--green)">$2,379</span>
+        </div>
+        <div class="return-row return-other">
+          <span style="font-size:13px;color:var(--text-muted)">HYSA @ 4.5% ($33K, 25mo)</span>
+          <span style="font-size:14px;font-weight:500;color:var(--text-faint)">~$3,261</span>
+        </div>
+        <div style="font-size:11px;color:var(--text-faint);margin-top:8px;margin-bottom:1rem;font-style:italic">Note: HYSA earns more in raw dollars but on a rolling $33K balance — the investor here earns 7% while drawing down principal monthly, yielding a comparable or better annualized return on deployed capital.</div>
+        <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text-muted);margin-bottom:.75rem">What makes this different from a bank loan</div>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--text-muted);line-height:1.6">
+          <div>✓ The household cannot qualify for a $33K personal loan at 7% — commercial rates for borrowers in this profile run 18–28%</div>
+          <div>✓ The investor captures value that would otherwise go to high-rate lenders</div>
+          <div>✓ The repayment is self-funding — sourced from eliminated payments, not lifestyle</div>
+          <div>✓ Full transparency via quarterly reports — no bank provides this visibility</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REPAYMENT SCHEDULES -->
+  <div class="section">
+    <div class="section-hdr">
+      <span class="section-title">Repayment Schedules</span>
+      <span class="section-note">Both tranches · 7.0% APR</span>
+    </div>
+    <div class="grid-2">
+      <div class="card" style="padding:0;overflow:hidden">
+        <div style="padding:.75rem 1rem;background:var(--blue);color:#fff;font-size:12px;font-weight:600">Tranche 1 — $18,000 · $800/mo · 25 months</div>
+        <table class="amort-table">
+          <thead><tr><th style="text-align:left">Month</th><th>Payment</th><th>Interest</th><th>Principal</th><th>Balance</th></tr></thead>
+          <tbody id="t1-body"></tbody>
+        </table>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div style="padding:.75rem 1rem;background:var(--green);color:#fff;font-size:12px;font-weight:600">Tranche 2 — $15,000 · $728.49/mo · 22 months</div>
+        <table class="amort-table">
+          <thead><tr><th style="text-align:left">Month</th><th>Payment</th><th>Interest</th><th>Principal</th><th>Balance</th></tr></thead>
+          <tbody id="t2-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- MILESTONES -->
+  <div class="section">
+    <div class="section-hdr"><span class="section-title">25-Month Milestone Plan</span></div>
+    <div class="card">
+      <div class="milestone-grid">
+        <div class="milestone">
+          <div class="m-dot" style="background:var(--navy);color:#fff">0</div>
+          <div class="m-month">Now</div>
+          <div class="m-goal">Proposal signed · funds disbursed</div>
+          <div class="m-detail">7 accounts paid off · Audi principal reduced · CommunityWide refinance initiated</div>
+        </div>
+        <div class="milestone">
+          <div class="m-dot" style="background:var(--red);color:#fff">3</div>
+          <div class="m-month">Month 3</div>
+          <div class="m-goal">First investor report</div>
+          <div class="m-detail">Bills under 60% · $4,585 repaid · emergency fund started</div>
+        </div>
+        <div class="milestone">
+          <div class="m-dot" style="background:var(--amber);color:#fff">12</div>
+          <div class="m-month">Month 12</div>
+          <div class="m-goal">Tranche 2 complete</div>
+          <div class="m-detail">$16,027 paid to investor on T2 · $9,600 paid on T1 · $813/mo net freed</div>
+        </div>
+        <div class="milestone">
+          <div class="m-dot" style="background:#2d7a4f;color:#fff">22</div>
+          <div class="m-month">Month 22</div>
+          <div class="m-goal">Tranche 2 fully repaid</div>
+          <div class="m-detail">T2 complete · $813/mo freed · T1 $2,400 remaining</div>
+        </div>
+        <div class="milestone">
+          <div class="m-dot" style="background:var(--green);color:#fff">25</div>
+          <div class="m-month">Month 25</div>
+          <div class="m-goal">Both tranches repaid</div>
+          <div class="m-detail">$35,379 total paid · $2,379 earned · $1,613/mo permanently freed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INVESTOR PROTECTIONS -->
+  <div class="section">
+    <div class="section-hdr"><span class="section-title">How We Protect Your Investment</span></div>
+    <div class="card">
+      <div class="security-item">
+        <div class="s-icon">💰</div>
+        <div><div class="s-title">Repayment is self-funding from day one</div>
+          <div class="s-desc">The $1,528/month investor repayment comes entirely from the $1,613/month freed by the two tranches. This money is already leaving the household — we're redirecting it to one payee. Even if income dropped significantly, the freed payments continue covering the investor obligation.</div></div>
+      </div>
+      <div class="security-item">
+        <div class="s-icon">📊</div>
+        <div><div class="s-title">Quarterly financial reports — transparent and on time</div>
+          <div class="s-desc">Every 90 days: income, bills, debt balances, ratio trends, what changed and why, outlook for next quarter. Delivered within 5 days of quarter end. If a number looks bad, we explain before you ask.</div></div>
+      </div>
+      <div class="security-item">
+        <div class="s-icon">🚫</div>
+        <div><div class="s-title">No new debt — written commitment, 25 months</div>
+          <div class="s-desc">Both partners sign a binding commitment to zero new loans, credit cards, financing, or BNPL for the full term. Any purchase over $500 requires joint discussion and documentation. The investor's freed cash cannot be displaced by new obligations.</div></div>
+      </div>
+      <div class="security-item">
+        <div class="s-icon">🏦</div>
+        <div><div class="s-title">Stable dual income — $12,278/month verified</div>
+          <div class="s-desc">Chevin Fleet Solutions ($4,868 semi-monthly) and Bridge ($7,410 biweekly) provide $3,530/month in free cash flow before this proposal. The $1,528 investor repayment represents 49% of current free cash flow — well within a safe margin even if one income stream were temporarily reduced.</div></div>
+      </div>
+      <div class="security-item" style="border-bottom:none">
+        <div class="s-icon">🤝</div>
+        <div><div class="s-title">Monthly joint review — both partners accountable</div>
+          <div class="s-desc">Last Sunday of every month, both partners review the dashboard together. This produces the investor update and builds the financial habits that protect the long-term outcome. Consistent follow-through for the first six months is the clearest signal this plan will succeed.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTICE -->
+  <div class="notice">
+    ⚠️ This proposal describes a private personal lending arrangement between individuals and is not a regulated financial product or security. Both parties should consult with a tax advisor regarding treatment of interest income and deductibility. The Audi refinance rate of 5% is an estimate based on CommunityWide FCU's existing lending relationship with this household — actual rate subject to underwriting approval. Early repayment of either tranche is permitted at any time with no penalty.
+  </div>
+
+  <!-- SIGNATURES -->
+  <div class="section">
+    <div class="section-hdr"><span class="section-title">Agreement &amp; Signatures</span></div>
+    <div class="sig-block">
+      <p class="sig-intro">
+        By signing below, the Benkert household confirms that all financial information in this proposal is accurate and complete,
+        commits to the terms of both tranches as stated, agrees to provide quarterly financial reports, and commits to the
+        no-new-debt policy for the duration of the repayment period. The investor confirms they have reviewed the proposal,
+        understand the nature of the private lending arrangement, and agree to provide $33,000 in two tranches as described.
+      </p>
+      <div class="sig-grid">
+        <div>
+          <div class="sig-name">Brooke Benkert</div>
+          <div class="sig-line"></div>
+          <div class="sig-sub">Signature &amp; Date</div>
+        </div>
+        <div>
+          <div class="sig-name">[Husband] Benkert</div>
+          <div class="sig-line"></div>
+          <div class="sig-sub">Signature &amp; Date</div>
+        </div>
+        <div>
+          <div class="sig-name">Investor</div>
+          <div class="sig-line"></div>
+          <div class="sig-sub">Signature &amp; Date</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;font-size:11px;color:var(--text-faint);margin-top:2rem;padding-top:1rem;border-top:0.5px solid var(--border)">
+    Benkert Household · Private Investor Proposal · <span id="footer-date"></span> · Confidential · For discussion purposes only
+  </div>
+</div>
+
+<script>
+const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const now = new Date();
+document.getElementById('cover-date').textContent = months[now.getMonth()]+' '+now.getFullYear();
+document.getElementById('footer-date').textContent = now.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+
+function addMonths(d,n){return new Date(d.getFullYear(),d.getMonth()+n,1);}
+function fmtMonth(d){return months[d.getMonth()].slice(0,3)+' '+d.getFullYear();}
+function fmtFull(d){return months[d.getMonth()]+' '+d.getFullYear();}
+
+const t1End=addMonths(now,25), t2End=addMonths(now,22);
+document.getElementById('t1-complete').textContent=fmtFull(t1End);
+document.getElementById('t2-complete').textContent=fmtFull(t2End);
+
+function buildAmort(tbody,principal,rateAnn,payment){
+  let bal=principal, r=rateAnn/100/12, m=0, totInt=0;
+  while(bal>0.01){
+    m++;
+    const int=bal*r;
+    const prin=Math.min(payment-int,bal);
+    bal=Math.max(0,bal-prin);
+    totInt+=int;
+    const d=addMonths(now,m);
+    if(m===4){const div=document.createElement('tr');div.className='divider-row';div.innerHTML='<td colspan="5">· · ·</td>';tbody.appendChild(div);}
+    if(m<=3||bal<=0.01||m>=(payment===800?23:20)){
+      const tr=document.createElement('tr');
+      tr.innerHTML=`<td>${fmtMonth(d)}</td><td>$${(int+prin).toFixed(2)}</td><td style="color:var(--red)">$${int.toFixed(2)}</td><td style="color:var(--green)">$${prin.toFixed(2)}</td><td>$${bal.toFixed(2)}</td>`;
+      tbody.appendChild(tr);
+    }
+    if(m>40)break;
+  }
+  const tot=document.createElement('tr');
+  tot.className='total-row';
+  tot.innerHTML=`<td>Total</td><td>$${(principal+totInt).toFixed(2)}</td><td>$${totInt.toFixed(2)}</td><td>$${principal.toFixed(2)}</td><td>$0.00</td>`;
+  tbody.appendChild(tot);
+}
+buildAmort(document.getElementById('t1-body'),18000,7,800);
+buildAmort(document.getElementById('t2-body'),15000,7,728.49);
+</script>
+</body>
+</html>  
